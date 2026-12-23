@@ -49,9 +49,9 @@ public final class MainActivity extends Activity {
         googleLogin=GoogleLogin.create(this);
         if (!getPackageName().endsWith(".demo")) appUpdate = new AppUpdate(this);
         web = new WebView(this);
-        web.setBackgroundColor(0xfffbf8f2);
+        web.setBackgroundColor(0xff131b1a);
         FrameLayout content = new FrameLayout(this);
-        content.setBackgroundColor(0xfffbf8f2);
+        content.setBackgroundColor(0xff131b1a);
         content.addView(web, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         if (android.os.Build.VERSION.SDK_INT >= 30) {
@@ -64,9 +64,9 @@ public final class MainActivity extends Activity {
                 return WindowInsets.CONSUMED;
             });
         }
-        getWindow().setStatusBarColor(0xfffbf8f2);
-        getWindow().setNavigationBarColor(0xfffbf8f2);
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        getWindow().setStatusBarColor(0xff131b1a);
+        getWindow().setNavigationBarColor(0xff131b1a);
+        getWindow().getDecorView().setSystemUiVisibility(0);
         showSplash(content);
         setContentView(content);
         content.requestApplyInsets();
@@ -209,7 +209,7 @@ public final class MainActivity extends Activity {
         splash = new LinearLayout(this);
         splash.setOrientation(LinearLayout.VERTICAL);
         splash.setGravity(Gravity.CENTER);
-        splash.setBackgroundColor(0xfffbf8f2);
+        splash.setBackgroundColor(0xff131b1a);
         splash.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         ImageView mark = new ImageView(this);
         mark.setImageResource(R.drawable.logo_mark);
@@ -219,7 +219,7 @@ public final class MainActivity extends Activity {
         TextView title = new TextView(this);
         title.setText("HängaGBG");
         title.setTextSize(28);
-        title.setTextColor(0xff183a2a);
+        title.setTextColor(0xfff3f6f1);
         title.setTypeface(null,android.graphics.Typeface.BOLD);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT,LinearLayout.LayoutParams.WRAP_CONTENT);
