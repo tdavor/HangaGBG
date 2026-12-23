@@ -33,6 +33,8 @@ brand = b64encode((source / "brand-mark.png").read_bytes()).decode("ascii")
 html = html.replace('src="brand-mark.png"', 'src="data:image/png;base64,' + brand + '"')
 html = html.replace("style-src 'self'; script-src 'self'", "style-src 'unsafe-inline'; script-src 'unsafe-inline'")
 css = (source / "style.css").read_text()
+scenes = b64encode((source / "meetup-scenes.webp").read_bytes()).decode("ascii")
+css = css.replace('url("meetup-scenes.webp")', 'url("data:image/webp;base64,' + scenes + '")')
 js = (source / "app.js").read_text().replace("</script", "<\\/script")
 html = html.replace('<link rel="stylesheet" href="style.css">', "<style>" + css + "</style>")
 html = html.replace('<script src="config.js" defer></script>', '<script>window.HANGA_DEMO = true;</script>')
@@ -47,7 +49,7 @@ PYTHON
   apk_name=Hanga-Gbg-Demo.apk
 "$tools/aapt2" compile --dir app/src/main/res -o "$out/resources.zip"
 "$tools/aapt2" link -I "$platform" --manifest "$manifest" \
-  --rename-manifest-package "$package_id" --version-code 39 --version-name 1.8.9 \
+  --rename-manifest-package "$package_id" --version-code 40 --version-name 1.9.0 \
   --min-sdk-version 26 --target-sdk-version 35 -A "$assets" --java "$out/generated" --custom-package se.hangagbg.android \
   -o "$out/package.apk" "$out/resources.zip"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 17 -target 17 -classpath "$platform" \

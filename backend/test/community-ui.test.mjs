@@ -4,11 +4,12 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const source=readFileSync(new URL('../../app/src/main/assets/app.js',import.meta.url),'utf8').replace(/render\(\);\nload\(\);\s*$/,'');
-function ui() {
-  const context=vm.createContext({Intl,Date,URL,URLSearchParams,console,
+function ui({demo=false}={}) {
+  const listeners={};
+  const context=vm.createContext({Intl,Date,URL,URLSearchParams,console,listeners,FormData:class{constructor(form){return Object.entries(form.values||{});}},
     setInterval(){},setTimeout(){},clearTimeout(){},
     localStorage:{getItem(){return null;},removeItem(){},setItem(){}},
-    window:{addEventListener(){}},document:{querySelectorAll(){return [];},addEventListener(){},getElementById(){return {addEventListener(){},querySelector(){return null;}};}},location:{hash:'#event/10'},
+    window:{HANGA_DEMO:demo,addEventListener(){}},document:{querySelectorAll(){return [];},addEventListener(type,fn){listeners[type]=fn;},getElementById(){return {addEventListener(){},querySelector(){return null;}};}},location:{hash:'#event/10'},
     hangaCloud:{forget(){},configuration:{url:'https://example.test',key:'test'},signedIn:true}});
   const run=js=>vm.runInContext(js,context);
   run(source);
@@ -210,7 +211,8 @@ test('chat keeps message actions collapsed, puts friend shortcut beside inbox an
   run(`globalThis.nodes={};document.documentElement={};document.querySelector=()=>null;document.getElementById=id=>nodes[id]||(nodes[id]={parentElement:{setAttribute(){}},querySelector(){return null}});location.hash='#messages';render()`);
   const header=run('nodes["header-actions"].innerHTML');
   assert.match(header,/messages-shortcut[\s\S]*friends-shortcut[\s\S]*settings-menu/);
-  assert.match(header,/href="#notices"/);
+  assert.match(header,/href="#settings"/);
+  assert.match(run("settingsPage()"),/href="#notices"/);
 });
 
 test('redesign keeps essential routes, visible search, safe friend rows and logo-backed splash resources',()=>{
@@ -226,7 +228,7 @@ test('redesign keeps essential routes, visible search, safe friend rows and logo
     assert.doesNotMatch(home,/buymeacoffee.com/);
     assert.match(home,/class="action primary create-meetup" href="#create"/);
     for(const category of run("cats")) assert.match(home,new RegExp('data-category="'+category+'"'));
-    assert.match(run('headerNavigation("discover")'),/buymeacoffee.com\/wjkrddbhyx/);
+    assert.match(run('settingsPage()'),/buymeacoffee.com\/wjkrddbhyx/);
     assert.match(home,/id="advanced-filters"/);
     assert.ok(home.indexOf(run('t("userCreatedMeetups")'))<home.indexOf('id="filter"'));
     const nav=run('bottomNavigation("plans")');
@@ -234,8 +236,8 @@ test('redesign keeps essential routes, visible search, safe friend rows and logo
     for(const route of ['discover','plans','create','profile']) assert.match(nav,new RegExp('href="#'+route+'"'));
     const header=run('headerNavigation("friends")');
     assert.match(header,/href="#friends"[^>]*aria-current="page"/);
-    assert.doesNotMatch(header,/href="#admin"/);
-    assert.match(run('user.admin=true;headerNavigation("admin")'),/href="#admin"/);
+    assert.doesNotMatch(run('settingsPage()'),/href="#admin"/);
+    assert.match(run('user.admin=true;settingsPage()'),/href="#admin"/);
     run('user.admin=false');
   }
   run(`friendSearch='anna';friends=[{id:2,name:'Anna <One>',status:'accepted',bio:'<script>bad</script>'},{id:3,name:'Erik',status:'accepted'}]`);
@@ -359,8 +361,11 @@ test('Google sign-in keeps first-profile consent and Google account deletion acc
   assert.doesNotMatch(onboarding,/type="password"/);
   run('user={id:1,name:"Anna",email:"private@example.test"};hangaCloud.googleAccount=true');
   const profile=run('profilePage()');
-  assert.match(profile,/Google/);assert.match(profile,/data-form="deleteAccount"/);
-  assert.doesNotMatch(profile,/type="password"/);assert.match(profile,/required readonly/);
+  assert.doesNotMatch(profile,/data-form="deleteAccount"|type="password"|private@example.test/);
+  const settings=run('settingsPage()');
+  assert.match(settings,/Google/);assert.match(settings,/data-form="deleteAccount"/);
+  assert.doesNotMatch(settings,/type="password"|data-form="accountPassword"|data-form="accountEmail"/);
+  assert.match(settings,/private@example.test/);
 });
 
 test('joined company cards open chat and the organizer sees acceptors without email',()=>{
@@ -388,4 +393,65 @@ test('Tickster feed failures show an unavailable message instead of no events',(
  const run=ui();run(`filters={...defaultFilters,eventSource:'tickster'};cityItems=[];ticksterUnavailable=true`);
  assert.match(run('results()'),/Tickster kan inte hämtas/);
  run(`lang='en'`);assert.match(run('results()'),/Tickster could not be loaded/);
+});
+
+
+test('account operations and interface language live in Settings, and a public profile never reveals email',()=>{
+  const run=ui();
+  for(const language of ['sv','en']) {
+    run(`lang='${language}';hangaCloud.googleAccount=false;blockedPeople=[{id:7,name:'Blocked <person>'}]`);
+    const profile=run('profilePage()'),settings=run('settingsPage()');
+    assert.doesNotMatch(profile,/data-logout|data-form="deleteAccount"|newPassword|name="email"|name="appLanguage"|hidden@example.test/);
+    for(const pattern of [/data-logout/,/data-form="deleteAccount"/,/data-form="accountPassword"/,/data-form="accountEmail"/,/name="appLanguage"/,/data-block-person="7"/])assert.match(settings,pattern);
+    assert.match(settings,/Blocked &lt;person&gt;/);assert.match(settings,/privacy.html/);
+    assert.match(settings,/name="newPassword"[^>]*minlength="8"/);
+    assert.doesNotMatch(settings,/<details[^>]* open/);
+    run(`memberProfile={id:2,name:'Anna',bio:'Hi',languages:'Svenska',email:'secret@example.test',meetups:[]}`);
+    assert.doesNotMatch(run('memberPage(2)'),/secret@example.test/);
+  }
+  const loggedOut=run('user=null;settingsPage()');
+  assert.match(loggedOut,/name="appLanguage"/);assert.doesNotMatch(loggedOut,/data-logout|data-form="deleteAccount"/);
+});
+
+test('account forms retain public fields and reauthenticate instead of clearing a profile',async()=>{
+  const run=ui();
+  run(`globalThis.operations=[];globalThis.lastStatus='';status=key=>{lastStatus=key};render=()=>{};load=async()=>{};
+    api=async(path,data)=>{operations.push({path,data});return {...user,emailPending:false}};
+    user={...user,bio:'My bio',languages:'Svenska, English',interests:'Walks'};`);
+  await run(`listeners.submit({preventDefault(){},target:{dataset:{form:'accountPassword'},values:{current:'old password',newPassword:'abcdefgh'},querySelector(){return {disabled:false}}}})`);
+  assert.equal(run('operations[0].path'),'/me');
+  for(const key of ['name','email','area','bio','languages','interests'])assert.equal(run(`operations[0].data.${key}`),run(`user.${key}`));
+  assert.equal(run('operations[0].data.newPassword'),'abcdefgh');assert.equal(run('operations[0].data.current'),'old password');assert.equal(run('lastStatus'),'accountSaved');
+  await run(`listeners.submit({preventDefault(){},target:{dataset:{form:'accountEmail'},values:{current:'old password',email:'new@example.test'},querySelector(){return {disabled:false}}}})`);
+  assert.equal(run('operations[1].data.email'),'new@example.test');assert.equal(run('operations[1].data.bio'),'My bio');
+  await run(`listeners.submit({preventDefault(){},target:{dataset:{form:'profile'},values:{name:'Updated',area:'Haga',bio:'New bio',languages:'English',interests:'Coffee'},querySelector(){return {disabled:false}}}})`);
+  assert.equal(run('operations[2].data.email'),'hidden@example.test');assert.equal(run('operations[2].data.bio'),'New bio');
+});
+
+test('account password rejects short or unauthenticated changes before sending any request',async()=>{
+  const run=ui();
+  run(`globalThis.sent=0;globalThis.lastStatus='';status=key=>{lastStatus=key};api=async()=>{sent++};`);
+  for(const values of [{current:'secret',newPassword:'short'},{current:'',newPassword:'abcdefgh'}]) {
+    await run(`listeners.submit({preventDefault(){},target:{dataset:{form:'accountPassword'},values:${JSON.stringify(values)},querySelector(){return {disabled:false}}}})`);
+    assert.equal(run('sent'),0);
+  }
+});
+
+test('featured meetup excludes hidden, expired and cancelled entries and yields to search filters',()=>{
+  const run=ui();
+  run(`events.push({...events[0],id:11,title:'Hidden',hidden:true},{...events[0],id:12,title:'Cancelled',cancelled:true},{...events[0],id:13,title:'Past',start:new Date(Date.now()-1000).toISOString()})`);
+  const featured=run('featuredMeetup()');
+  assert.match(featured,/featured-card/);assert.doesNotMatch(featured,/>Hidden<|>Cancelled<|>Past</);
+  assert.equal(run("filters.query='Walk';featuredMeetup()"),'');
+});
+
+
+test('offline demo Settings and profiles do not depend on Firebase being present',()=>{
+  const run=ui({demo:true});
+  run('delete globalThis.hangaCloud');
+  for(const language of ['sv','en']) {
+    run(`lang='${language}'`);
+    assert.match(run('settingsPage()'),/data-logout/);
+    assert.match(run('profilePage()'),/data-form="profile"/);
+  }
 });

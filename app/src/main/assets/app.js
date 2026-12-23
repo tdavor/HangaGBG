@@ -1,6 +1,19 @@
 "use strict";
 
 const copy = {
+  settingsTitle:["Inställningar","Settings"], settingsIntro:["Ditt konto, din integritet och appens inställningar på ett ställe.","Your account, privacy and app preferences in one place."],
+  preferences:["Appinställningar","App preferences"], accountSettings:["Konto och säkerhet","Account and security"], privacySettings:["Integritet och trygghet","Privacy and safety"],
+  changePassword:["Ändra lösenord","Change password"], changeEmail:["Ändra e-postadress","Change email address"], editProfile:["Redigera profil","Edit profile"],
+  profileIntro:["Visa vem du är och hitta fler att träffa.","Share a little about yourself and find more people to meet."],
+  settingsHelp:["Hjälp och information","Help and information"], privacyPolicy:["Integritetspolicy","Privacy policy"],
+  deleteAccountHelp:["Ditt konto och tillhörande uppgifter raderas. Du får bekräfta innan något tas bort.","Your account and associated data will be deleted. You will be asked to confirm before anything is removed."],
+  accountSaved:["Kontoinställningarna har sparats.","Account settings saved."],
+  homeLocation:["Göteborg med omnejd","Gothenburg and nearby"], featuredMeetup:["En träff att upptäcka","A meetup to discover"],
+  categoryImage:["Illustrationsbild","Illustrative image"], communitySource:["Skapad av en medlem","Created by a member"],
+  blockedEmpty:["Du har inte blockerat någon.","You have not blocked anyone."],
+  eventSummary:["Om träffen","About this meetup"], placesLeft:["platser kvar","spots left"], eventActions:["Hantera träffen","Manage meetup"],
+  back:["Tillbaka","Back"], profileMeetups:["Dina träffar","Your meetups"], viewProfile:["Visa profil","View profile"],
+
   googleLogin:["Fortsätt med Google","Continue with Google"], googleComplete:["Slutför din profil","Complete your profile"],
   googleProfileHelp:["Välj ett ledigt namn och ditt område. Din e-post visas inte för andra medlemmar.","Choose an available name and your area. Your email stays hidden from other members."],
   googleSetup:["Google-inloggning är inte aktiverad för den här appversionen. Använd e-post eller kontakta support.","Google sign-in is not configured for this app version. Use email or contact support."],
@@ -22,9 +35,9 @@ const copy = {
   nextCompany:["Nästa 3","Next 3"], availableTodayBadge:["Tillgänglig idag","Available today"], companyBatch:["Visar","Showing"],
   profilePhoto:["Profilbild","Profile photo"], changePhoto:["Välj profilbild","Choose profile photo"], removePhoto:["Ta bort bild","Remove photo"], photoHelp:["Välj en bild från telefonen. Den beskärs till en kvadrat och visas på din offentliga profil.","Choose a photo from your phone. It is cropped to a square and shown on your public profile."], photoSaved:["Profilbilden har sparats.","Profile photo saved."], photoInvalid:["Välj en JPG-, PNG- eller WebP-bild på högst 10 MB.","Choose a JPG, PNG or WebP image up to 10 MB."], photoSaving:["Sparar bilden…","Saving photo…"], organizedMeetups:["Organiserade träffar","Meetups organized"], participatingMeetups:["Deltar i","Meetups attending"], noPublicMeetups:["Inga offentliga träffar att visa.","No public meetups to show."], contactRule:["Du kan skriva när ni är vänner eller deltar i samma träff. Tidigare konversationer kan fortfarande läsas.","You can send messages when you are friends or attend the same meetup. Previous conversations remain readable."], privateEmail:["Din e-post visas aldrig på den offentliga profilen.","Your email is never shown on your public profile."],
 
-  userCreatedMeetups:["Träffar skapade av användare","Meetups created by users"], mixedSourcesHint:["Även Göteborgs stadskalender visas. Välj källa i filtren.","Göteborg’s city calendar is also included. Choose a source in the filters."],
+  userCreatedMeetups:["Träffar skapade av användare","Meetups created by users"], mixedSourcesHint:["Medlemmarnas träffar och evenemang från Tickster. Välj källa i filtren.","Community meetups and Tickster events. Choose a source in the filters."],
   noFriendRequests:["Inga nya vänförfrågningar.","No new friend requests."],
-  homeTitle:["Hitta ditt sällskap","Find your company"], homeIntro:["Små möten. Nya vänner. Nära dig.","Small meetups. New friends. Close to you."], explore:["Upptäck","Discover"], createShort:["Skapa","Create"], profileShort:["Profil","Profile"], mainNavigation:["Huvudnavigation","Main navigation"], supportCoffee:["Bjud på en kaffe","Buy me a coffee"], nearbyMeetups:["Träffar nära dig","Meetups near you"], searchFriends:["Sök bland vänner","Search friends"], myFriends:["Mina vänner","My friends"], noFriendsFound:["Inga vänner matchar din sökning.","No friends match your search."], viewMeetup:["Visa träffen","View meetup"], filterShort:["Filter","Filters"], searchMeetups:["Vad vill du hitta på?","What would you like to do?"],
+  homeTitle:["Gör plats för nya vänner.","Make room for new friends."], homeIntro:["En fika kan vara början på något fint.","A coffee could be the start of something good."], explore:["Upptäck","Discover"], createShort:["Skapa","Create"], profileShort:["Profil","Profile"], mainNavigation:["Huvudnavigation","Main navigation"], supportCoffee:["Bjud på en kaffe","Buy me a coffee"], nearbyMeetups:["Träffar nära dig","Meetups near you"], searchFriends:["Sök bland vänner","Search friends"], myFriends:["Mina vänner","My friends"], noFriendsFound:["Inga vänner matchar din sökning.","No friends match your search."], viewMeetup:["Visa träffen","View meetup"], filterShort:["Filter","Filters"], searchMeetups:["Vad vill du hitta på?","What would you like to do?"],
 
   adminMessage:["Skriv meddelande","Message user"], adminSender:["Från administratören","From the administrator"],
   adminChatHelp:["Privat kontakt mellan administratören och användaren. Användaren kan svara här utan en gemensam träff eller vänskap.","Private contact between the administrator and the user. The user can reply here without a shared meetup or friendship."],
@@ -161,7 +174,7 @@ const copy = {
   discover:["Upptäck","Discover"], plans:["Mina planer","My plans"], create:["Skapa","Create"],
   messages:["Meddelanden","Messages"], profile:["Mitt konto","My account"], admin:["Adminpanel","Admin panel"],
   notices:["Aviseringar","Notifications"], login:["Logga in","Log in"], register:["Skapa konto","Sign up"],
-  logout:["Logga ut","Log out"], settings:["Anslutning","Connection"], browse:["Vad vill du göra i Göteborg?","What are you up for in Gothenburg?"],
+  logout:["Logga ut","Log out"], settings:["Inställningar","Settings"], browse:["Vad vill du göra i Göteborg?","What are you up for in Gothenburg?"],
   intro:["Hitta något att göra i kväll eller bjud in andra till en egen träff.","Find something to do tonight or invite others to your own meetup."],
   search:["Till exempel: promenad i Haga","For example: a walk in Haga"], keyword:["Vad är du sugen på?","What do you feel like doing?"],
   all:["Alla","All"], today:["I dag","Today"], upcoming:["Kommande","Upcoming"],
@@ -246,6 +259,7 @@ const zone = "Europe/Stockholm";
 let lang = localStorage.lang === "en" ? "en" : "sv";
 const demo = window.HANGA_DEMO === true;
 const downloadUrl = "https://github.com/tdavor/HangaGBG/releases/latest/download/HangaGBG.apk";
+const privacyUrl = "https://tdavor.github.io/HangaGBG/privacy.html";
 const supportUrl = "https://buymeacoffee.com/wjkrddbhyx";
 let base = demo ? "" : (hangaCloud.configuration.url && hangaCloud.configuration.key ? hangaCloud.configuration.url : "");
 let token = demo ? localStorage.hangaDemoToken || "" : hangaCloud.signedIn ? "firebase" : "";
@@ -612,7 +626,7 @@ async function load() {
       if(version!==refreshId) return;
       feedbackData={...value,event_id:Number(detail)};
     }
-    if ((demo || base) && ["discover","plans","event","create","admin","city","group","feedback","again","friends"].includes(page)) {
+    if ((demo || base) && ["discover","plans","event","create","admin","city","group","feedback","again","friends","profile"].includes(page)) {
       const current=await api("/events");
       if (version!==refreshId) return;
       events=current;
@@ -639,7 +653,7 @@ async function load() {
       memberProfile=member;friendContext=context;
     }
     if (page!=="messages" && user) window.hangaRefreshChats();
-    if (page==="profile" && user) blockedPeople=await api("/blocks");
+    if (page==="settings" && user) blockedPeople=await api("/blocks");
     if (page==="notices" && user) noticeList=(await api("/notices")).filter(notice=>notice.kind!=="reminder");
     if (page==="admin" && user?.admin) admin=await api("/admin");
   } catch(error) {
@@ -659,7 +673,7 @@ function hasArea(event,area) {
   return event.area===area;
 }
 function icon(name) {
-  const paths={camera:'<path d="M3 7h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/>',plus:'<path d="M12 4v16M4 12h16"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>',friends:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/>',message:'<path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/>',gear:'<path d="m9 3 1-2h4l1 2 3 2 2 .5 2 3-1 2v3l1 2-2 3-2 .5-3 2-1 2h-4l-1-2-3-2-2-.5-2-3 1-2v-3l-1-2 2-3L6 5z"/><circle cx="12" cy="12" r="3"/>',walk:'<circle cx="14" cy="4" r="2"/><path d="m7 21 4-8 4 3 1 5M4 11l5-3 4 1 3 4h4M11 8l-1 6"/>',fika:'<path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3M2 23h17"/>',culture:'<path d="m2 8 10-6 10 6zM5 10v9m7-9v9m7-9v9M2 22h20"/>',other:'<path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z"/>'};
+  const paths={sliders:'<path d="M3 6h7m4 0h7M3 12h2m4 0h12M3 18h11m4 0h3"/><circle cx="12" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',arrow:'<path d="m14 6-6 6 6 6"/>',camera:'<path d="M3 7h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/>',plus:'<path d="M12 4v16M4 12h16"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>',friends:'<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/>',message:'<path d="M21 15a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/>',gear:'<path d="m9 3 1-2h4l1 2 3 2 2 .5 2 3-1 2v3l1 2-2 3-2 .5-3 2-1 2h-4l-1-2-3-2-2-.5-2-3 1-2v-3l-1-2 2-3L6 5z"/><circle cx="12" cy="12" r="3"/>',walk:'<circle cx="14" cy="4" r="2"/><path d="m7 21 4-8 4 3 1 5M4 11l5-3 4 1 3 4h4M11 8l-1 6"/>',fika:'<path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3M2 23h17"/>',culture:'<path d="m2 8 10-6 10 6zM5 10v9m7-9v9m7-9v9M2 22h20"/>',other:'<path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z"/>'};
   return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.other}</svg>`;
 }
 function avatar(name,photo="") {
@@ -669,19 +683,19 @@ function bottomNavigation(page) {
   return `<nav class="bottom-nav" aria-label="${t("mainNavigation")}">${[["discover","search","explore"],["plans","calendar","plans"],["create","plus","createShort"],["profile","person","profileShort"]].map(([key,symbol,label])=>`<a href="#${key}" ${page===key?'aria-current="page"':""}>${icon(symbol)}<span>${t(label)}</span></a>`).join("")}</nav>`;
 }
 function headerNavigation(page) {
-  const pages=["notices","about"];
-  if(user?.admin) pages.push("admin");
-  return `<a class="messages-shortcut action" href="#messages" aria-label="${t("messages")}" title="${t("messages")}" ${page==="messages"?'aria-current="page"':""}>${icon("message")}<span id="unread-messages" class="message-count" hidden></span></a><a class="friends-shortcut action" href="#friends" aria-label="${t("friends")}" title="${t("friends")}" ${page==="friends"?'aria-current="page"':""}>${icon("friends")}</a><details class="account-menu settings-menu"><summary aria-label="${t("appMenu")}" title="${t("appMenu")}">${icon("gear")}</summary><nav class="account-menu-panel" aria-label="${t("appMenu")}">${pages.map(key=>`<a class="action" href="#${key}" ${page===key?'aria-current="page"':""}>${t(key)}</a>`).join("")}<a class="action" href="${supportUrl}">${icon("fika")}${t("supportCoffee")}</a></nav></details>`;
+  return `<a class="messages-shortcut action" href="#messages" aria-label="${t("messages")}" title="${t("messages")}" ${page==="messages"?'aria-current="page"':""}>${icon("message")}<span id="unread-messages" class="message-count" hidden></span></a><a class="friends-shortcut action" href="#friends" aria-label="${t("friends")}" title="${t("friends")}" ${page==="friends"?'aria-current="page"':""}>${icon("friends")}</a><a class="action settings-menu" href="#settings" aria-label="${t("settingsTitle")}" title="${t("settingsTitle")}" ${page==="settings"?'aria-current="page"':""}>${icon("gear")}</a>`;
 }
 function render() {
   const [page,id,recipient]=route();
   document.documentElement.lang=lang;
   $("header-actions").innerHTML=headerNavigation(page);
-  if($("bottom-navigation")) $("bottom-navigation").innerHTML=bottomNavigation(page);
+  if($("bottom-navigation")) $("bottom-navigation").innerHTML=page==="messages"&&Number(id)>0?"":bottomNavigation(page);
   $("main").className=page==="messages"&&Number(id)>0?"conversation-page":"";
+  document.body?.classList?.toggle("chat-open",page==="messages"&&Number(id)>0);
   updateChatBadge();
   let html;
   if (page==="about") html=aboutPage();
+  else if (page==="settings") html=settingsPage();
   else if (page==="connect" && !demo && !base) html=connectionPage();
   else if (page==="discover") html=discoverPage();
   else if (page==="auth") html=authPage(id);
@@ -729,6 +743,21 @@ function aboutPage() {
       ${link("contact","mailto:t.davor@gmail.com")}
       <a class="action" href="${supportUrl}">☕ Buy me a coffee</a>
     </div></section>`;
+}
+function settingsPage() {
+  const googleAccount=!demo&&hangaCloud.googleAccount;
+  const row=(key,url,symbol="arrow")=>`<a class="settings-row" href="${esc(url)}"><span>${t(key)}</span>${icon(symbol)}</a>`;
+  return `<div class="page-heading"><h1>${t("settingsTitle")}</h1><p class="muted">${t("settingsIntro")}</p></div>
+    <section class="card settings-section"><h2>${t("preferences")}</h2>${select("interfaceLanguage","appLanguage",[["sv","Svenska"],["en","English"]],lang)}</section>
+    ${user?`<section class="card settings-section"><h2>${t("accountSettings")}</h2><p class="muted account-email">${esc(user.email)}</p>
+      ${googleAccount?`<p class="muted">${t("googleManageAccount")}</p>`:`<details id="settings-password"><summary>${t("changePassword")}</summary><form data-form="accountPassword">
+        ${passwordField("current","current",{required:true})}${passwordField("newPassword","newPassword",{policy:true,required:true,autocomplete:"new-password"})}<button class="primary">${t("save")}</button></form></details>
+        <details id="settings-email"><summary>${t("changeEmail")}</summary><form data-form="accountEmail">${field("email","email",user.email,"email",'required autocomplete="email"')}${passwordField("current","current",{required:true})}<p class="muted">${t("privateEmail")}</p><button class="primary">${t("save")}</button></form></details>`}
+      ${action(t("logout"),"data-logout","settings-logout")}</section>
+      <section class="card settings-section"><h2>${t("privacySettings")}</h2><details id="settings-blocked"><summary>${t("blockedPeople")} · ${blockedPeople.length}</summary>${blockedPeople.map(p=>`<div class="settings-row"><span>${esc(p.name)}</span>${action(t("unblockPerson"),`data-block-person="${Number(p.id)}" data-value="false"`)}</div>`).join("")||`<p class="muted">${t("blockedEmpty")}</p>`}</details>${row("privacyPolicy",privacyUrl)}</section>`:link("login","#auth","primary")}
+    <section class="card settings-section"><h2>${t("settingsHelp")}</h2>${user?row("notices","#notices"):""}${row("about","#about")}${row("contact","mailto:t.davor@gmail.com")}${row("supportCoffee",supportUrl,"fika")}${!user?row("privacyPolicy",privacyUrl):""}${user?.admin?row("admin","#admin"):""}</section>
+    ${user&&base?`<section class="card settings-section danger-zone"><details id="settings-delete"><summary class="danger">${t("deleteAccount")}</summary><p class="muted">${t("deleteAccountHelp")}</p><form data-form="deleteAccount">
+      ${googleAccount?`<p>${t("googleDeleteHelp")}</p>`:passwordField("current","password",{required:true})}<button class="danger">${t("deleteAccount")}</button></form></details></section>`:""}`;
 }
 function connectionPage() {
   return `<h1>${t("connect")}</h1><p>${t("connectionHelp")}</p><form data-form="connect">
@@ -954,10 +983,13 @@ function feedbackPage(id) {
       <button class="primary">${t("save")}</button></form>`;
 }
 function discoverPage() {
-  return `<section class="home-intro"><h1>${t("homeTitle")}</h1><p>${t("homeIntro")}</p><a class="action primary create-meetup" href="#create">${icon("plus")}${t("create")}</a></section>
+  return `<section class="home-intro"><p class="home-location">${icon("pin")}${t("homeLocation")}</p><h1>${t("homeTitle")}</h1><p>${t("homeIntro")}</p><a class="action primary create-meetup" href="#create">${icon("plus")}${t("create")}</a></section>
     ${demo?`<p class="muted">${t("demoBanner")}</p>`:!base?`<p>${t("setup")}</p>${link("connect","#connect")}`:""}
+    <div id="featured-meetup">${featuredMeetup()}</div>
+    ${!demo&&user?`<section id="today-company" class="company-section">${todayCompany()}</section>`:""}
     <h2 class="search-heading">${t("userCreatedMeetups")}</h2>${!demo?`<p class="source-hint muted">${t("mixedSourcesHint")}</p>`:""}
-    <form id="filter" class="discovery-search" role="search"><div class="search-row"><label class="search-field">${icon("search")}<span class="sr-only">${t("keyword")}</span><input name="query" type="search" value="${esc(filters.query)}" placeholder="${t("searchMeetups")}"></label><button type="button" data-toggle-filters aria-label="${t("searchFilters")}" aria-expanded="${hasFilters()}">${icon("gear")}</button></div>
+    <form id="filter" class="discovery-search" role="search"><div class="search-row"><label class="search-field">${icon("search")}<span class="sr-only">${t("keyword")}</span><input name="query" type="search" value="${esc(filters.query)}" placeholder="${t("searchMeetups")}"></label><button type="button" data-toggle-filters aria-label="${t("searchFilters")}" aria-expanded="${hasFilters()}">${icon("sliders")}</button></div>
+    <div class="period-chips">${["upcoming","today","tonight"].map(key=>action(t(key),`data-period="${key}" aria-pressed="${filters.period===key}"`)).join("")}</div>
     <div class="category-chips" aria-label="${t("category")}">${[["","all"],...cats.map(key=>[key,key])].map(([key,label])=>action(t(label),`data-category="${key}" aria-pressed="${filters.category===key}"`)).join("")}</div>
     <details id="advanced-filters" class="discover-filters" ${hasFilters()?"open":""}><summary>${t("searchFilters")}</summary><div class="grid">
       ${select("area","area",[["",t("anyArea")],...areas.map(x=>[x,x]),["other",t("other")]],filters.area)}
@@ -967,11 +999,19 @@ function discoverPage() {
       ${select("events","period",["upcoming","today","tonight"].map(x=>[x,t(x)]),filters.period)}
       <label class="check wide"><input type="checkbox" name="newcomers" ${filters.newcomers?"checked":""}> ${t("newcomers")}</label>
     </div></details></form>
-    ${!demo&&user?`<section id="today-company" class="company-section">${todayCompany()}</section>`:""}
     <div class="section-heading"><h2 id="browse-heading" tabindex="-1">${t("nearbyMeetups")}</h2>${action(t("browseEvents"),"data-browse-events","text-action")}</div>
     <section id="results" aria-live="polite">${renderedResults=results()}</section>`;
 }
+function featuredMeetup() {
+  if(hasFilters())return "";
+  const eligible=events.filter(e=>!e.hidden&&!e.cancelled&&!isPast(e));
+  for(const e of eligible)if(!browseOrder.has(e.id))browseOrder.set(e.id,Math.random());
+  const event=eligible.sort((a,b)=>browseOrder.get(a.id)-browseOrder.get(b.id))[0];
+  return event?`<section aria-label="${t("featuredMeetup")}">${card(event,"","featured-card")}</section>`:"";
+}
 function refreshResults() {
+  const feature=$("featured-meetup");
+  if(feature){const next=featuredMeetup();if(feature.innerHTML!==next)feature.innerHTML=next;}
   const markup=results();
   if (markup===renderedResults) return;
   $("results").innerHTML=markup;
@@ -983,6 +1023,7 @@ function focusEventList() {
   heading.scrollIntoView({block:"start"});
 }
 function syncCategoryChips() {
+  document.querySelectorAll("[data-period]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.period===filters.period)));
   document.querySelectorAll("[data-category]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.category===filters.category)));
 }
 function hasFilters() {
@@ -1047,25 +1088,31 @@ function cityActions(event) {
     ${link("arrangeCityMeetup",user?`#create/city/${esc(event.id)}`:`#auth/login/${esc(event.id)}`,"primary")}</div>`;
 }
 function cityCard(event) {
-  return `<article class="card event-card city-card"><a class="event-cover cover-culture" href="#city/${esc(event.id)}" tabindex="-1" aria-hidden="true">${icon("culture")}</a><span class="pill">${t(event.provider==="tickster"?"tickster":"cityCalendar")}</span>
+  return `<article class="card event-card city-card"><a class="event-cover cover-culture" href="#city/${esc(event.id)}" tabindex="-1" aria-hidden="true"><span class="cover-date">${esc(dateLabel(event.start))}</span><span class="cover-caption">${t("categoryImage")}</span></a><div class="event-card-body"><span class="pill">${t(event.provider==="tickster"?"tickster":"cityCalendar")}</span>
     <h2><a href="#city/${esc(event.id)}">${esc(event.title)}</a></h2>
     <p class="muted">${esc(dateLabel(event.start))}${event.end!==event.start?" – "+esc(dateLabel(event.end)):""}${event.place?" · "+esc(event.place):""}</p>
-    ${Date.parse(event.start)<=Date.now()?`<span class="pill">${t("cityOngoing")}</span>`:""}</article>`;
+    ${Date.parse(event.start)<=Date.now()?`<span class="pill">${t("cityOngoing")}</span>`:""}</div></article>`;
 }
 function cityPage(event) {
   if (!event) return `<h1>${t("cityCalendar")}</h1><p>${t(cityUnavailable?"cityCalendarUnavailable":"missing")}</p>`;
   const meetups=events.filter(e=>e.source===event.source&&!e.hidden&&!e.cancelled&&!isPast(e));
-  return `<span class="pill">${t(event.provider==="tickster"?"tickster":"cityCalendar")}</span><h1>${esc(event.title)}</h1>
+  return `<a class="back-link" href="#discover">${icon("arrow")}${t("back")}</a>${meetupCover({...event,category:"culture"},"detail-cover",false)}<span class="pill">${t(event.provider==="tickster"?"tickster":"cityCalendar")}</span><h1>${esc(event.title)}</h1>
     <p>${esc(dateLabel(event.start))}${event.end!==event.start?" – "+esc(dateLabel(event.end)):""}</p>
     ${event.place?`<p>${eventAddress(event)}</p>`:""}${event.organizer?`<p>${esc(event.organizer)}</p>`:""}
     <div class="actions">${link("source",event.source)}</div>${cityActions(event)}
     ${meetups.length?`<h2>${t("cityMeetups")}</h2>${meetups.map(e=>card(e)).join("")}`:""}`;
 }
-function card(e,controls="") {
-  return `<article class="card event-card"><a class="event-cover cover-${cats.includes(e.category)?e.category:"other"}" href="#event/${Number(e.id)}" tabindex="-1" aria-hidden="true">${icon(e.category)}</a><div class="rows between"><span class="pill">${esc(t(e.category))}</span><span class="pill">${price(e)}</span></div>
+function meetupCover(e,klass="",linked=true) {
+  const category=cats.includes(e.category)?e.category:"other";
+  const body=`<span class="cover-date">${esc(dateLabel(e.start))}</span><span class="cover-caption">${t("categoryImage")}</span>`;
+  return linked?`<a class="event-cover cover-${category} ${klass}" href="#event/${Number(e.id)}" tabindex="-1" aria-hidden="true">${body}</a>`:`<div class="event-cover cover-${category} ${klass}">${body}</div>`;
+}
+function card(e,controls="",klass="") {
+  return `<article class="card event-card ${klass}">${meetupCover(e)}<div class="event-card-body"><div class="rows between"><span class="pill">${icon(cats.includes(e.category)?e.category:"other")}${esc(t(e.category))}</span><span class="muted event-price">${price(e)}</span></div>
     ${eventBadges(e)}<h2><a href="#event/${Number(e.id)}">${esc(eventTitle(e))}</a></h2>
-    <p class="muted">${esc(dateLabel(e.start))} · ${eventAddress(e)}</p>
-    <p>${e.minPeople&&e.proposalPhase!=="active"?`${Number(e.interestCount||0)+1}/${Number(e.minPeople)} ${t("interestCount")}`:`${Number(e.count)}/${Number(e.capacity)} ${t("attendees").toLowerCase()}`}${e.hidden?" · "+t("hidden"):""}</p>${e.mood?`<span class="pill">${t(e.mood)}</span>`:""}${e.walkGoal?`<span class="pill"> · ${t("walk_"+e.walkGoal)}</span>`:""}${controls}<a class="action primary event-open" href="#event/${Number(e.id)}">${t("viewMeetup")}</a></article>`;
+    <p class="event-location muted">${icon("pin")}${eventAddress(e)}</p>
+    <p class="muted">${e.minPeople&&e.proposalPhase!=="active"?`${Number(e.interestCount||0)+1}/${Number(e.minPeople)} ${t("interestCount")}`:`${Number(e.count)}/${Number(e.capacity)} ${t("attendees").toLowerCase()}`}</p>${e.mood?`<span class="pill">${t(e.mood)}</span>`:""}${e.walkGoal?`<span class="pill">${t("walk_"+e.walkGoal)}</span>`:""}
+    <div class="event-card-footer"><span class="organizer-mini">${avatar(e.organizer)}<span>${esc(e.organizer)}</span></span><a class="action primary event-open" href="#event/${Number(e.id)}">${t("viewMeetup")}</a></div>${controls?`<div class="actions event-controls">${controls}</div>`:""}</div></article>`;
 }
 function eventBadges(e) {
   return `<div class="rows">${["quick","newcomers","cancelled"].filter(key=>e[key]).map(key=>
@@ -1175,13 +1222,13 @@ function eventPage(e, recipient) {
     !open?"":e.count<e.capacity?command("join","join",true,"primary"):
     !e.waitlisted?command("waitlist","waitlist",true,"primary"):"";
   const waitingButton=!pending&&e.waitlisted?command("leaveWaitlist","waitlist",false):"";
-  return `<h1>${esc(eventTitle(e))}</h1>${eventBadges(e)}<p class="pill">${esc(t(e.category))} · ${price(e)}${e.mood?" · "+esc(t(e.mood)):""}</p>
-    <p>${esc(dateLabel(e.start))} · ${eventAddress(e)}</p><p>${t("organizer")} · ${memberLink(e.owner,e.organizer)}</p>
+  return `<a class="back-link" href="#discover">${icon("arrow")}${t("back")}</a>${meetupCover(e,"detail-cover",false)}<h1>${esc(eventTitle(e))}</h1>${eventBadges(e)}<p class="pill">${esc(t(e.category))} · ${price(e)}${e.mood?" · "+esc(t(e.mood)):""}</p>
+    <p>${esc(dateLabel(e.start))} · ${eventAddress(e)}</p><div class="organizer-row">${avatar(e.organizer)}<div><small class="muted">${t("organizer")}</small><p>${memberLink(e.owner,e.organizer)}</p></div>${user?link("viewProfile",`#member/${Number(e.owner)}`):""}</div>
     ${!pending?`<p>${Number(e.count)}/${Number(e.capacity)} ${t("attendees").toLowerCase()}</p>`:""}
-    ${e.walkGoal?`<p class="pill">${t("walk_"+e.walkGoal)}</p>`:""}<p>${esc(e.description)}</p>${proposalPanel(e)}
+    ${e.walkGoal?`<p class="pill">${t("walk_"+e.walkGoal)}</p>`:""}<section class="event-description"><h2>${t("eventSummary")}</h2><p>${esc(e.description)}</p></section>${proposalPanel(e)}
     <div class="actions">${link("map",endpoint)}${typeof e.source==="string"&&e.source.startsWith("https://")?link("source",e.source):""}
     ${!e.cancelled?action(t("share"),`data-share="${Number(e.id)}"`):""}
-    ${user?`${joinButton}${waitingButton}${demo&&e.waitlisted&&e.count>=e.capacity?command("simulateVacancy","simulate",true):""}${command(e.saved?"removePlan":"savePlan","save",!e.saved)}`:open?link("login","#auth","primary"):""}</div>
+    ${user?`${waitingButton}${demo&&e.waitlisted&&e.count>=e.capacity?command("simulateVacancy","simulate",true):""}${command(e.saved?"removePlan":"savePlan","save",!e.saved)}`:open?link("login","#auth","primary"):""}</div>
     ${e.meetingNote||e.meetingMap?`<section class="card"><h2>${t("meetingPoint")}</h2><p>${esc(e.meetingNote||"")}</p>${e.meetingMap?link("map",e.meetingMap):""}</section>`:""}
     ${e.series?`<p class="muted">${t("repeated")}</p>`:""}
     ${!demo&&member&&!e.cancelled&&!pending?`<section class="card event-participation"><h2>${t(Date.parse(e.end||e.start)<=Date.now()?"afterMeetup":"plans")}</h2>
@@ -1189,6 +1236,7 @@ function eventPage(e, recipient) {
       ${e.joined&&open&&Date.parse(e.start)-Date.now()<=86400000?`<p>${t("confirmationHelp")}</p>
         ${e.confirmed?`<p class="pill">${t("confirmed")}</p>`:action(t("confirmAttendance"),`data-confirm-attendance="${e.id}"`,"primary")}
         ${command("leave","join",false)}`:""}</section>`:""}
+    ${!pending&&open&&e.owner!==user?.id?`<section class="event-rsvp"><span>${Math.max(0,Number(e.capacity)-Number(e.count))} ${t("placesLeft")}</span>${user?joinButton:link("login","#auth","primary")}</section>`:""}
     ${reminderForm(e)}
     ${manager?`<div class="card"><div class="actions">${e.cancelled?"":link("edit","#create/"+e.id)}${open?command("cancelEvent","cancel",true,"danger"):""}${command("deleteEvent","delete",true,"danger")}
        ${user.admin?command(e.hidden?"show":"hide","moderate",!e.hidden):""}</div></div>`:""}${user&&(manager||e.joined)?`<div class="card">${command("attendees","participants",true)}<div id="participants"></div></div>`:""}${form}${safetyActions(target,recipient?"person":"event",recipient?target:e.id)}`;
@@ -1252,11 +1300,10 @@ function memberPage(id) {
   const member=memberProfile?.id===id?memberProfile:null;
   if(!member)return `<h1>${t("memberProfile")}</h1>`;
   const organized=(member.meetups||[]).filter(e=>e.organized),participating=(member.meetups||[]).filter(e=>!e.organized);
-  return `<section class="member-heading">${avatar(member.name,member.photo)}<h1>${esc(member.name)}${availabilityIndicator(id)}</h1>
+  return `<a class="back-link" href="#friends">${icon("arrow")}${t("friends")}</a><section class="member-heading">${avatar(member.name,member.photo)}<h1>${esc(member.name)}${availabilityIndicator(id)}</h1>${member.bio?`<p class="muted profile-bio">${esc(member.bio)}</p>`:""}<div class="language-chips">${profileLanguages(member.languages)}</div>
     ${user.id!==id&&availability.some(entry=>Number(entry.user_id)===id&&availableToday(entry))?companyJoin(availability.find(entry=>Number(entry.user_id)===id&&availableToday(entry))):""}
     ${user.id!==id?`<a class="action primary" href="#messages/${Number(id)}">${icon("message")}${t("message")}</a>${member.canMessage===false?`<p class="muted contact-rule">${t("contactRule")}</p>`:""}`:""}</section>
-    <section class="card">${member.bio?`<h2>${t("bio")}</h2><p>${esc(member.bio)}</p>`:""}
-    <h2>${t("spokenLanguages")}</h2><p>${esc(member.languages)||t("none")}</p>
+    <section class="card"><h2>${t("spokenLanguages")}</h2><p>${esc(member.languages)||t("none")}</p>
     ${!demo&&user.id!==id?`<div class="actions">${action(t(member.following?"unfollow":"follow"),`data-follow="${id}" data-enabled="${!member.following}"`)}${friendControls(id)}</div>`:""}</section>
     <section class="card"><h2>${t("organizedMeetups")} · ${organized.length}</h2>${organized.map(memberMeetupCard).join("")||`<p class="muted">${t("noPublicMeetups")}</p>`}</section>
     <section class="card"><h2>${t("participatingMeetups")} · ${participating.length}</h2>${participating.map(memberMeetupCard).join("")||`<p class="muted">${t("noPublicMeetups")}</p>`}</section>
@@ -1290,42 +1337,33 @@ async function saveProfilePhoto(file,remove=false) {
     const result=await api("/me/photo",{photo});
     if(user?.id!==owner)return;
     user.photo=result.photo;
-    if(route()[0]==="profile"&&$("profile-photo-editor"))$("profile-photo-editor").innerHTML=photoEditor();
+    if(route()[0]==="profile"&&$("profile-photo-editor")) {
+      $("profile-photo-editor").innerHTML=photoEditor();
+      const portrait=document.querySelector(".profile-hero>.avatar");
+      if(portrait)portrait.outerHTML=avatar(user.name,user.photo);
+    }
     status("photoSaved");
   } catch(error){if(user?.id===owner)status(error.message);}
   finally {photoBusy=false;if(input){input.disabled=false;input.value="";}if(camera){camera.disabled=false;camera.value="";}if(button)button.disabled=false;window.HangaAndroid?.clearCameraPhoto?.();}
 }
 
+function profileLanguages(value) {
+  return String(value||"").split(/[,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="language-chip">${esc(x)}</span>`).join("");
+}
 function profilePage() {
-  const language=`<div class="card">${select("interfaceLanguage","appLanguage",[["sv","Svenska"],["en","English"]],lang)}</div>`;
-  if (!user) return `<h1>${t("profile")}</h1>${language}<p>${t("loginRequired")}</p>${link("login","#auth","primary")}`;
-  return `<div class="rows between account-heading"><h1>${t("profile")}</h1>
-    <details class="account-menu"><summary aria-label="${t("accountMenu")}"><span aria-hidden="true">☰</span></summary>
-      <div class="account-menu-panel">
-
-        ${!hangaCloud.googleAccount?action(t("passwordLabel"),'data-account-section="profile-password"'):""}
-        ${blockedPeople.length?action(t("blockedPeople"),'data-account-section="profile-blocked"'):""}
-        ${base?action(t("deleteAccount"),'data-account-section="profile-delete"',"danger"):""}
-        ${action(t("logout"),"data-logout")}
-      </div>
-    </details></div>
-    ${language}
-    <section class="card" id="profile-photo-editor">${photoEditor()}</section>
-    ${!demo?`<details class="card"><summary>${t("followingTitle")}</summary>${followingPeople.map(p=>`<p>${memberLink(p.id,p.name)}</p>`).join("")||`<p>${t("none")}</p>`}</details>`:""}
-    ${blockedPeople.length?`<details id="profile-blocked" hidden><summary>${t("blockedPeople")}</summary>${blockedPeople.map(p=>
-      `<p>${esc(p.name)} ${action(t("unblockPerson"),`data-block-person="${Number(p.id)}" data-value="false"`)}</p>`).join("")}</details>`:""}
-    <form data-form="profile">
-      ${field("name","name",user.name,"text",'required maxlength="80"')}${field("email","email",user.email,"email",hangaCloud.googleAccount?"required readonly":"required")}<small class="muted">${t("privateEmail")}</small>
-      ${areaSelect(user.area)}${textArea("bio","bio",user.bio,'maxlength="1500"')}
-      ${field("interests","interests",user.interests,"text",'maxlength="300"')}
-      ${field("spokenLanguages","languages",user.languages,"text",'maxlength="150"')}
-
-      ${hangaCloud.googleAccount?`<p class="muted">${t("googleManageAccount")}</p>`:`<details id="profile-password" hidden><summary>${t("passwordLabel")}</summary>${passwordField("current","current")}
-      ${passwordField("newPassword","newPassword",{policy:true,autocomplete:"new-password"})}</details>`}
-      <button class="primary">${t("save")}</button></form>
-      ${base?`<details id="profile-delete" hidden><summary class="danger">${t("deleteAccount")}</summary><form data-form="deleteAccount">
-        ${hangaCloud.googleAccount?`<p>${t("googleDeleteHelp")}</p>`:passwordField("current","password",{required:true})}<button class="danger">${t("deleteAccount")}</button>
-      </form></details>`:""}`;
+  if(!user)return `<h1>${t("profile")}</h1><p class="muted">${t("profileIntro")}</p>${link("login","#auth","primary")}${link("settingsTitle","#settings")}`;
+  const own=events.filter(e=>e.owner===user.id&&!e.hidden&&!e.cancelled&&!isPast(e));
+  const joined=events.filter(e=>e.joined&&e.owner!==user.id&&!e.hidden&&!e.cancelled&&!isPast(e));
+  return `<section class="profile-hero">${avatar(user.name,user.photo)}<div><p class="eyebrow">${t("profileShort")}</p><h1>${esc(user.name)}${availabilityIndicator(user.id)}</h1>${user.area?`<p class="muted">${icon("pin")}${esc(user.area)}</p>`:""}</div></section>
+    ${ownAvailability()?`<p class="availability-status">${t("availableTodayBadge")}</p>`:""}${user.bio?`<p class="profile-bio">${esc(user.bio)}</p>`:""}<div class="language-chips">${profileLanguages(user.languages)}</div>
+    <details class="card profile-editor"><summary>${t("editProfile")}</summary><section id="profile-photo-editor">${photoEditor()}</section><form data-form="profile">
+      ${field("name","name",user.name,"text",'required maxlength="80"')}${areaSelect(user.area)}${textArea("bio","bio",user.bio,'maxlength="1500"')}
+      ${field("interests","interests",user.interests,"text",'maxlength="300"')}${field("spokenLanguages","languages",user.languages,"text",'maxlength="150"')}
+      <button class="primary">${t("save")}</button></form></details>
+    <div class="profile-links">${link("plans","#plans")}${link("friends","#friends")}</div>
+    <section><div class="section-heading"><h2>${t("organizedMeetups")}</h2><span class="muted">${own.length}</span></div>${own.map(memberMeetupCard).join("")||`<p class="empty-state">${t("noPublicMeetups")}</p>`}</section>
+    <section><div class="section-heading"><h2>${t("participatingMeetups")}</h2><span class="muted">${joined.length}</span></div>${joined.map(memberMeetupCard).join("")||`<p class="empty-state">${t("noPublicMeetups")}</p>`}</section>
+    ${!demo?`<details class="card"><summary>${t("followingTitle")}</summary>${followingPeople.map(p=>`<p>${memberLink(p.id,p.name)}</p>`).join("")||`<p class="muted">${t("none")}</p>`}</details>`:""}`;
 }
 function adminPage() {
   return `<h1>${t("admin")}</h1><section class="card"><h2>${t("eventTemplates")}</h2>
@@ -1414,7 +1452,7 @@ function chatContent(peer) {
   const thread=threads.get(peer);
   if (!thread) {
     const person=chatPeer?.id===peer?chatPeer:friends.find(p=>p.id===peer&&p.status==="accepted");
-    return person?.name?`${link("conversations","#messages")}<h2>${memberLink(peer,person.name)}</h2><p>${t(person.adminContact?"adminChatHelp":person.friend||person.status==="accepted"?"friendChatHelp":"retainedChatHelp")}</p><p class="muted">${t("firstFriendMessage")}</p>`:`<p>${t("noMessages")}</p>`;
+    return person?.name?`<div class="chat-heading"><a class="action chat-back" href="#messages" aria-label="${t("conversations")}">←</a>${avatar(person.name)}<h2>${memberLink(peer,person.name)}</h2></div><div class="chat-empty"><p class="muted">${t(person.adminContact?"adminChatHelp":person.friend||person.status==="accepted"?"friendChatHelp":"retainedChatHelp")}</p><p>${t("firstFriendMessage")}</p></div>`:`<p>${t("noMessages")}</p>`;
   }
   const groups=[];
   for (const message of [...thread.items].reverse()) {
@@ -1424,7 +1462,7 @@ function chatContent(peer) {
   }
   return `<div class="chat-heading"><a class="action chat-back" href="#messages" aria-label="${t("conversations")}">←</a>${avatar(thread.name)}<h2>${memberLink(peer,thread.name)}</h2><details class="account-menu chat-options"><summary aria-label="${t("conversationOptions")}" title="${t("conversationOptions")}">⋮</summary><div class="account-menu-panel">${action(t("deleteConversation"),`data-delete-chat="${peer}" data-through="${Number(thread.items[0].id)}"`,"danger")}${safetyActions(peer,"person",peer)}</div></details></div><div class="chat-timeline" role="log" aria-label="${t("messages")}">${groups.map(({sender,items})=>`
     <section class="chat-group ${sender===user.id?"chat-own":""}">
-      ${items.map(m=>`<div class="chat-entry">${m.admin_message?`<span class="pill">${t("adminSender")}</span>`:""}<p>${esc(m.body)}</p>${m.invite_event?m.invite_available?link("details",`#event/${Number(m.invite_event)}`):`<p class="muted">${t("inviteUnavailable")}</p>`:""}<div class="chat-meta"><small class="muted">${esc(dateLabel(m.created))}</small><details class="message-options"><summary aria-label="${t("messageOptions")}" title="${t("messageOptions")}">⋮</summary><div class="message-options-panel">${sender===peer?link("reportMessage",`#report/message/${Number(m.id)}`):""}${action(t("deleteMessage"),`data-delete-message="${Number(m.id)}" data-peer="${peer}"`)}</div></details></div></div>`).join("")}</section>`).join("")}</div>`;
+      ${items.map(m=>`<div class="chat-entry" tabindex="0">${m.admin_message?`<span class="pill">${t("adminSender")}</span>`:""}<p>${esc(m.body)}</p>${m.invite_event?m.invite_available?link("details",`#event/${Number(m.invite_event)}`):`<p class="muted">${t("inviteUnavailable")}</p>`:""}<div class="chat-meta"><small class="muted">${esc(dateLabel(m.created))}</small><details class="message-options"><summary aria-label="${t("messageOptions")}" title="${t("messageOptions")}">⋮</summary><div class="message-options-panel">${sender===peer?link("reportMessage",`#report/message/${Number(m.id)}`):""}${action(t("deleteMessage"),`data-delete-message="${Number(m.id)}" data-peer="${peer}"`)}</div></details></div></div>`).join("")}</section>`).join("")}</div>`;
 }
 function scrollChatToLatest() {
   const timeline=document.querySelector(".chat-timeline");
@@ -1614,19 +1652,17 @@ document.addEventListener("submit",async event=>{
       const result=await api(id?`/events/${id}/edit`:"/events",data);
       location.hash=id||result.id?`event/${id||result.id}`:"plans";
     } else if (mode==="profile") {
-      if (data.newPassword && !passwordValid(data.newPassword)) throw new Error("password");
-      if (!demo && (data.email.toLowerCase()!==user.email || data.newPassword) && !data.current) {
-        $("profile-password").hidden=false;
-        $("profile-password").open=true;
-        form.querySelector('[name="current"]').focus();
-        throw new Error("badLogin");
-      }
-      user=await api("/me",data);
+      user=await api("/me",{...data,email:user.email});
       syncAlertProfile();
-      if (user.emailPending) {
-        render();
-        return status("emailPending");
-      }
+    } else if(mode==="accountPassword"||mode==="accountEmail") {
+      if(mode==="accountPassword"&&!passwordValid(data.newPassword||""))throw new Error("password");
+      if(!data.current)throw new Error("badLogin");
+      const payload={name:user.name,area:user.area,bio:user.bio,interests:user.interests,languages:user.languages,email:user.email,...data};
+      user=await api("/me",payload);
+      syncAlertProfile();
+      render();
+      status(user.emailPending?"emailPending":"accountSaved");
+      return;
     } else if (mode==="registration") {
       await api("/admin/settings",{registration:data.registration==="on"});
     } else if (mode==="deleteAccount") {
@@ -1738,6 +1774,10 @@ document.addEventListener("click",async event=>{
     button.setAttribute("aria-expanded",String(panel.open));
     if(panel.open)panel.querySelector("select").focus();
     return;
+  }
+  if("period" in d) {
+    filters.period=d.period;$("filter").elements.period.value=d.period;
+    eventPageIndex=0;syncCategoryChips();refreshResults();return;
   }
   if ("category" in d) {
     filters.category=d.category;$("filter").elements.category.value=d.category;
