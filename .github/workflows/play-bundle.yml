@@ -5,6 +5,7 @@ on:
       - main
       - codex/play-app-bundle
       - codex/google-login
+      - codex/dark-community-redesign
   workflow_dispatch:
 permissions:
   contents: read
