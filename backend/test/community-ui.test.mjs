@@ -4,12 +4,12 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const source=readFileSync(new URL('../../app/src/main/assets/app.js',import.meta.url),'utf8').replace(/render\(\);\nload\(\);\s*$/,'');
-function ui() {
+function ui({demo=false}={}) {
   const listeners={};
   const context=vm.createContext({Intl,Date,URL,URLSearchParams,console,listeners,FormData:class{constructor(form){return Object.entries(form.values||{});}},
     setInterval(){},setTimeout(){},clearTimeout(){},
     localStorage:{getItem(){return null;},removeItem(){},setItem(){}},
-    window:{addEventListener(){}},document:{querySelectorAll(){return [];},addEventListener(type,fn){listeners[type]=fn;},getElementById(){return {addEventListener(){},querySelector(){return null;}};}},location:{hash:'#event/10'},
+    window:{HANGA_DEMO:demo,addEventListener(){}},document:{querySelectorAll(){return [];},addEventListener(type,fn){listeners[type]=fn;},getElementById(){return {addEventListener(){},querySelector(){return null;}};}},location:{hash:'#event/10'},
     hangaCloud:{forget(){},configuration:{url:'https://example.test',key:'test'},signedIn:true}});
   const run=js=>vm.runInContext(js,context);
   run(source);
@@ -443,4 +443,15 @@ test('featured meetup excludes hidden, expired and cancelled entries and yields 
   const featured=run('featuredMeetup()');
   assert.match(featured,/featured-card/);assert.doesNotMatch(featured,/>Hidden<|>Cancelled<|>Past</);
   assert.equal(run("filters.query='Walk';featuredMeetup()"),'');
+});
+
+
+test('offline demo Settings and profiles do not depend on Firebase being present',()=>{
+  const run=ui({demo:true});
+  run('delete globalThis.hangaCloud');
+  for(const language of ['sv','en']) {
+    run(`lang='${language}'`);
+    assert.match(run('settingsPage()'),/data-logout/);
+    assert.match(run('profilePage()'),/data-form="profile"/);
+  }
 });

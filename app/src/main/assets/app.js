@@ -745,18 +745,19 @@ function aboutPage() {
     </div></section>`;
 }
 function settingsPage() {
+  const googleAccount=!demo&&hangaCloud.googleAccount;
   const row=(key,url,symbol="arrow")=>`<a class="settings-row" href="${esc(url)}"><span>${t(key)}</span>${icon(symbol)}</a>`;
   return `<div class="page-heading"><h1>${t("settingsTitle")}</h1><p class="muted">${t("settingsIntro")}</p></div>
     <section class="card settings-section"><h2>${t("preferences")}</h2>${select("interfaceLanguage","appLanguage",[["sv","Svenska"],["en","English"]],lang)}</section>
     ${user?`<section class="card settings-section"><h2>${t("accountSettings")}</h2><p class="muted account-email">${esc(user.email)}</p>
-      ${hangaCloud.googleAccount?`<p class="muted">${t("googleManageAccount")}</p>`:`<details id="settings-password"><summary>${t("changePassword")}</summary><form data-form="accountPassword">
+      ${googleAccount?`<p class="muted">${t("googleManageAccount")}</p>`:`<details id="settings-password"><summary>${t("changePassword")}</summary><form data-form="accountPassword">
         ${passwordField("current","current",{required:true})}${passwordField("newPassword","newPassword",{policy:true,required:true,autocomplete:"new-password"})}<button class="primary">${t("save")}</button></form></details>
         <details id="settings-email"><summary>${t("changeEmail")}</summary><form data-form="accountEmail">${field("email","email",user.email,"email",'required autocomplete="email"')}${passwordField("current","current",{required:true})}<p class="muted">${t("privateEmail")}</p><button class="primary">${t("save")}</button></form></details>`}
       ${action(t("logout"),"data-logout","settings-logout")}</section>
       <section class="card settings-section"><h2>${t("privacySettings")}</h2><details id="settings-blocked"><summary>${t("blockedPeople")} · ${blockedPeople.length}</summary>${blockedPeople.map(p=>`<div class="settings-row"><span>${esc(p.name)}</span>${action(t("unblockPerson"),`data-block-person="${Number(p.id)}" data-value="false"`)}</div>`).join("")||`<p class="muted">${t("blockedEmpty")}</p>`}</details>${row("privacyPolicy",privacyUrl)}</section>`:link("login","#auth","primary")}
     <section class="card settings-section"><h2>${t("settingsHelp")}</h2>${user?row("notices","#notices"):""}${row("about","#about")}${row("contact","mailto:t.davor@gmail.com")}${row("supportCoffee",supportUrl,"fika")}${!user?row("privacyPolicy",privacyUrl):""}${user?.admin?row("admin","#admin"):""}</section>
     ${user&&base?`<section class="card settings-section danger-zone"><details id="settings-delete"><summary class="danger">${t("deleteAccount")}</summary><p class="muted">${t("deleteAccountHelp")}</p><form data-form="deleteAccount">
-      ${hangaCloud.googleAccount?`<p>${t("googleDeleteHelp")}</p>`:passwordField("current","password",{required:true})}<button class="danger">${t("deleteAccount")}</button></form></details></section>`:""}`;
+      ${googleAccount?`<p>${t("googleDeleteHelp")}</p>`:passwordField("current","password",{required:true})}<button class="danger">${t("deleteAccount")}</button></form></details></section>`:""}`;
 }
 function connectionPage() {
   return `<h1>${t("connect")}</h1><p>${t("connectionHelp")}</p><form data-form="connect">
