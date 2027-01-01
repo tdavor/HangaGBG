@@ -42,6 +42,7 @@ public final class MainActivity extends Activity {
     private boolean webReady;
     private AppUpdate appUpdate;
     private GoogleLogin googleLogin;
+    private BannerAds ads;
     private static final int NOTIFICATION_PERMISSION = 12;
 
     @Override public void onCreate(Bundle state) {
@@ -54,6 +55,7 @@ public final class MainActivity extends Activity {
         content.setBackgroundColor(0xff131b1a);
         content.addView(web, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        ads=BannerAds.create(this,content,web);
         if (android.os.Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             content.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -61,6 +63,7 @@ public final class MainActivity extends Activity {
                 var safe = insets.getInsetsIgnoringVisibility(types);
                 var keyboard = insets.getInsets(WindowInsets.Type.ime());
                 view.setPadding(safe.left, safe.top, safe.right, Math.max(safe.bottom, keyboard.bottom));
+                if(ads!=null)ads.keyboard(keyboard.bottom>safe.bottom+dp(80));
                 return WindowInsets.CONSUMED;
             });
         }
@@ -104,6 +107,7 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
                 webReady = true;
+                if(ads!=null)web.evaluateJavascript("window.hangaSyncAdPlacement?.()",null);
                 // The launch splash has its own two-second timer, independent of page loads.
                 openNotification(getIntent());
             }
@@ -126,6 +130,7 @@ public final class MainActivity extends Activity {
                     case "/config.js", "/firebase.js", "/app.js" -> "text/javascript";
                     case "/style.css" -> "text/css";
                     case "/brand-mark.png" -> "image/png";
+                    case "/meetup-scenes.webp" -> "image/webp";
                     default -> null;
                 };
                 if (type == null) return missing();
@@ -236,6 +241,7 @@ public final class MainActivity extends Activity {
         if(splash == null) return;
         if(splash.getParent() instanceof FrameLayout) ((FrameLayout)splash.getParent()).removeView(splash);
         splash=null;
+        if(ads!=null)ads.start();
     }
 
     private void openExternalLink(Uri uri) {
@@ -286,6 +292,7 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (appUpdate != null) appUpdate.resume();
+        if (ads != null) ads.resume();
         if (!getPackageName().endsWith(".demo") && android.os.Build.VERSION.SDK_INT >= 33
             && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             && !getPreferences(MODE_PRIVATE).getBoolean("askedNotificationPermission",false)) {
@@ -297,6 +304,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onPause() {
         if (appUpdate != null) appUpdate.pause();
+        if (ads != null) ads.pause();
         super.onPause();
     }
 
@@ -304,10 +312,21 @@ public final class MainActivity extends Activity {
         if(photoPicker!=null){photoPicker.onReceiveValue(null);photoPicker=null;}
         if (googleLogin != null) googleLogin.cancel();
         if (appUpdate != null) appUpdate.destroy();
+        if (ads != null) ads.destroy();
         super.onDestroy();
     }
 
     private final class AppActions {
+        @JavascriptInterface public void adPlacement(String route,int navigationHeight,String language) {
+            runOnUiThread(()->{
+                if(ads!=null&&web.getUrl()!=null&&web.getUrl().startsWith("https://"+HOST+"/"))ads.placement(route,navigationHeight,language);
+            });
+        }
+        @JavascriptInterface public void adPrivacy() {
+            runOnUiThread(()->{
+                if(ads!=null&&web.getUrl()!=null&&web.getUrl().startsWith("https://"+HOST+"/"))ads.privacy();
+            });
+        }
         @JavascriptInterface public boolean googleSignInAvailable() { return googleLogin!=null; }
         @JavascriptInterface public void googleCancel() {
             runOnUiThread(() -> {if(googleLogin!=null)googleLogin.cancel();});

@@ -455,3 +455,29 @@ test('offline demo Settings and profiles do not depend on Firebase being present
     assert.match(run('profilePage()'),/data-form="profile"/);
   }
 });
+
+
+test('native banner placement uses real navigation height and hides while editing',()=>{
+  const run=ui();
+  run(`globalThis.placements=[];window.HangaAndroid={adPlacement:(...args)=>placements.push(args)};
+    document.querySelector=()=>({getBoundingClientRect:()=>({height:82.5})});
+    document.activeElement={tagName:'BODY'};location.hash='#discover';window.hangaSyncAdPlacement();`);
+  assert.equal(run('placements[0][0]'),'discover');assert.equal(run('placements[0][1]'),83);
+  run(`document.activeElement.tagName='TEXTAREA';window.hangaSyncAdPlacement()`);
+  assert.equal(run('placements[1][0]'),'form');
+  run(`lang='en';document.activeElement.tagName='BODY';location.hash='#messages/2';window.hangaSyncAdPlacement()`);
+  assert.equal(run('placements[2][0]'),'messages/2');assert.equal(run('placements[2][2]'),'en');
+});
+
+test('ad height and region-specific privacy choices update without re-rendering a form',()=>{
+  const run=ui();
+  run(`globalThis.spacing={};globalThis.privacyButton={hidden:true};document.documentElement={style:{setProperty:(key,value)=>spacing[key]=value}};document.getElementById=()=>privacyButton;`);
+  run('window.hangaAdState(84,true)');
+  assert.equal(run('spacing["--ad-height"]'),'84px');assert.equal(run('privacyButton.hidden'),false);
+  assert.match(run('window.HangaAndroid={adPrivacy(){}};settingsPage()'),/data-ad-privacy/);
+  run('window.hangaAdState(0,false)');
+  assert.equal(run('spacing["--ad-height"]'),'0px');assert.equal(run('privacyButton.hidden'),true);
+  const demo=ui({demo:true});
+  demo('window.HangaAndroid={adPlacement(){throw new Error("must not request ads in demo")},adPrivacy(){}};window.hangaSyncAdPlacement()');
+  assert.doesNotMatch(demo('settingsPage()'),/data-ad-privacy/);
+});
