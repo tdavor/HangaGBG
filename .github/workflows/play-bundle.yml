@@ -6,6 +6,7 @@ on:
       - codex/play-app-bundle
       - codex/google-login
       - codex/dark-community-redesign
+      - codex/admob-banner
   workflow_dispatch:
 permissions:
   contents: read

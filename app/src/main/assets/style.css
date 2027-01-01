@@ -117,3 +117,9 @@ body.chat-open>header{display:none}body.chat-open #bottom-navigation{display:non
 
 
 .chat-empty{flex:1;padding:24px 0}.member-heading .language-chips{justify-content:center;margin:0 0 8px}
+
+/* Native banner: keep the WebView content, navigation and status clear of the ad. */
+main{padding-bottom:calc(var(--nav-height) + 22px + env(safe-area-inset-bottom) + var(--ad-height,0px))}
+#status{bottom:calc(var(--nav-height) + 12px + env(safe-area-inset-bottom) + var(--ad-height,0px))}
+.conversation-page{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#bottom-navigation{position:relative;z-index:8}

@@ -1,6 +1,7 @@
 "use strict";
 
 const copy = {
+  adPrivacy:["Annonsval och integritet","Ad privacy choices"],
   settingsTitle:["Inställningar","Settings"], settingsIntro:["Ditt konto, din integritet och appens inställningar på ett ställe.","Your account, privacy and app preferences in one place."],
   preferences:["Appinställningar","App preferences"], accountSettings:["Konto och säkerhet","Account and security"], privacySettings:["Integritet och trygghet","Privacy and safety"],
   changePassword:["Ändra lösenord","Change password"], changeEmail:["Ändra e-postadress","Change email address"], editProfile:["Redigera profil","Edit profile"],
@@ -256,6 +257,7 @@ const starterMeetups = [
 ];
 const moods = ["","chill","social","active"];
 const zone = "Europe/Stockholm";
+let adPrivacyRequired=false;
 let lang = localStorage.lang === "en" ? "en" : "sv";
 const demo = window.HANGA_DEMO === true;
 const downloadUrl = "https://github.com/tdavor/HangaGBG/releases/latest/download/HangaGBG.apk";
@@ -728,6 +730,7 @@ function render() {
   else if (page==="notices") html=noticesPage();
   else html=discoverPage();
   $("main").innerHTML=html;
+  scheduleAdPlacement();
   if(["discover","company","availability"].includes(page))void refreshCompanyPhotos();
   if (page==="messages") scrollChatToLatest();
   if (page==="group" && $("group-content")) $("group-content").scrollTop=$("group-content").scrollHeight;
@@ -748,7 +751,7 @@ function settingsPage() {
   const googleAccount=!demo&&hangaCloud.googleAccount;
   const row=(key,url,symbol="arrow")=>`<a class="settings-row" href="${esc(url)}"><span>${t(key)}</span>${icon(symbol)}</a>`;
   return `<div class="page-heading"><h1>${t("settingsTitle")}</h1><p class="muted">${t("settingsIntro")}</p></div>
-    <section class="card settings-section"><h2>${t("preferences")}</h2>${select("interfaceLanguage","appLanguage",[["sv","Svenska"],["en","English"]],lang)}</section>
+    <section class="card settings-section"><h2>${t("preferences")}</h2>${select("interfaceLanguage","appLanguage",[["sv","Svenska"],["en","English"]],lang)}${!demo&&window.HangaAndroid?.adPrivacy?action(t("adPrivacy"),`id="ad-privacy-options" data-ad-privacy ${adPrivacyRequired?"":"hidden"}`):""}</section>
     ${user?`<section class="card settings-section"><h2>${t("accountSettings")}</h2><p class="muted account-email">${esc(user.email)}</p>
       ${googleAccount?`<p class="muted">${t("googleManageAccount")}</p>`:`<details id="settings-password"><summary>${t("changePassword")}</summary><form data-form="accountPassword">
         ${passwordField("current","current",{required:true})}${passwordField("newPassword","newPassword",{policy:true,required:true,autocomplete:"new-password"})}<button class="primary">${t("save")}</button></form></details>
@@ -961,6 +964,28 @@ async function refreshGroup() {
     }
   } finally {groupRequest=undefined;}
 }
+// The native banner is a sibling of the WebView, not HTML or an iframe ad.
+// Only the height returned by native code reserves space; failed ads leave no gap.
+window.hangaAdState=(height,required)=>{
+  const size=Number.isFinite(height)?Math.max(0,Math.min(160,height)):0;
+  document.documentElement.style.setProperty("--ad-height",size+"px");
+  adPrivacyRequired=required===true;
+  const button=$("ad-privacy-options");if(button)button.hidden=!adPrivacyRequired;
+};
+window.hangaSyncAdPlacement=()=>{
+  if(demo||!window.HangaAndroid?.adPlacement)return;
+  const nav=document.querySelector(".bottom-nav");
+  const height=Math.ceil(nav?.getBoundingClientRect?.().height||0);
+  const editing=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName);
+  window.HangaAndroid.adPlacement(editing?"form":route().join("/"),height,lang);
+};
+function scheduleAdPlacement(){
+  if(window.requestAnimationFrame)window.requestAnimationFrame(()=>window.hangaSyncAdPlacement());
+}
+window.addEventListener("resize",scheduleAdPlacement);
+document.addEventListener("focusin",scheduleAdPlacement);
+document.addEventListener("focusout",scheduleAdPlacement);
+if(typeof ResizeObserver!=="undefined"&&$("bottom-navigation"))new ResizeObserver(scheduleAdPlacement).observe($("bottom-navigation"));
 setInterval(()=>{
   if(document.visibilityState!=="hidden") void refreshGroup().catch(()=>{});
 },15000);
@@ -1761,6 +1786,7 @@ document.addEventListener("click",async event=>{
     finally{button.disabled=false;}
     return;
   }
+  if("adPrivacy" in d){window.HangaAndroid?.adPrivacy?.();return;}
   if("nextCompany" in d){nextCompany();return;}
   if("removePhoto" in d){await saveProfilePhoto(null,true);return;}
   if (d.friendTab) {
